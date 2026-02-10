@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sip Bay Harbor — Wine Bar & Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--burgundy:#5B1A2E;--deep:#3A0E1E;--cream:#FAF3E8;--gold:#C9A84C;--gold-light:#D4B96A;--text:#2C1810;--text-light:#6B5B50;--white:#fff}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;color:var(--text);background:var(--cream);line-height:1.7}
+h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.scrolled{background:rgba(59,14,30,.97);backdrop-filter:blur(10px);padding:.7rem 2rem;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-logo{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.5rem;font-weight:700;letter-spacing:.05em;text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--cream);text-decoration:none;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;position:relative;opacity:.85;transition:opacity .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+.menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.menu-toggle span{display:block;width:24px;height:2px;background:var(--cream);transition:all .3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--deep) 0%,var(--burgundy) 50%,#6B2038 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(201,168,76,.08) 0%,transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(201,168,76,.05) 0%,transparent 50%)}
+.hero-content{position:relative;z-index:2;padding:2rem;max-width:800px}
+.hero-tagline{color:var(--gold);font-family:'Lato',sans-serif;text-transform:uppercase;letter-spacing:.3em;font-size:.85rem;margin-bottom:1.5rem;font-weight:300}
+.hero h1{color:var(--cream);font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.15;margin-bottom:1.5rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{color:rgba(250,243,232,.7);font-size:1.15rem;font-weight:300;max-width:550px;margin:0 auto 2.5rem}
+.hero-btn{display:inline-block;padding:.9rem 2.5rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;text-transform:uppercase;letter-spacing:.15em;font-size:.85rem;transition:all .3s}
+.hero-btn:hover{background:var(--gold);color:var(--deep)}
+.hero-divider{width:60px;height:1px;background:var(--gold);margin:0 auto 1.5rem;opacity:.5}
+
+/* FLOATING DECORATIONS */
+.hero .wine-glass{position:absolute;font-size:12rem;opacity:.03;color:var(--cream)}
+.hero .wine-glass:nth-child(1){top:10%;left:5%;transform:rotate(-15deg)}
+.hero .wine-glass:nth-child(2){bottom:10%;right:5%;transform:rotate(15deg)}
+
+/* SECTIONS */
+section{padding:6rem 2rem}
+.section-header{text-align:center;margin-bottom:4rem}
+.section-header h2{font-size:clamp(2rem,4vw,3rem);color:var(--burgundy);margin-bottom:.5rem}
+.section-header .accent-line{width:50px;height:2px;background:var(--gold);margin:1rem auto;display:block}
+.section-header p{color:var(--text-light);font-size:1.05rem;max-width:550px;margin:0 auto}
+.container{max-width:1100px;margin:0 auto}
+
+/* ABOUT */
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-image{aspect-ratio:4/5;background:linear-gradient(145deg,var(--burgundy),var(--deep));border-radius:2px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.about-image-inner{text-align:center;color:var(--cream);padding:2rem}
+.about-image-inner .icon{font-size:4rem;margin-bottom:1rem;opacity:.8}
+.about-image-inner p{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;opacity:.7}
+.about-text h3{font-size:1.8rem;color:var(--burgundy);margin-bottom:1rem}
+.about-text p{color:var(--text-light);margin-bottom:1.2rem;font-size:1.02rem}
+.about-text .highlight{color:var(--burgundy);font-weight:700;font-style:italic;font-family:'Playfair Display',serif;font-size:1.15rem;border-left:3px solid var(--gold);padding-left:1rem;margin:1.5rem 0}
+
+/* MENU */
+.menu-section{background:var(--cream)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.menu-card{background:var(--white);padding:2.5rem 2rem;text-align:center;border:1px solid rgba(91,26,46,.08);transition:all .4s;position:relative}
+.menu-card::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:0;height:2px;background:var(--gold);transition:width .4s}
+.menu-card:hover::before{width:100%}
+.menu-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(91,26,46,.1)}
+.menu-card .card-icon{font-size:2.5rem;margin-bottom:1.2rem}
+.menu-card h3{font-size:1.4rem;color:var(--burgundy);margin-bottom:.8rem}
+.menu-card p{color:var(--text-light);font-size:.95rem;line-height:1.8}
+.menu-card ul{list-style:none;color:var(--text-light);font-size:.95rem;line-height:2.2;text-align:left;padding:0 .5rem}
+.menu-card ul li::before{content:'—';color:var(--gold);margin-right:.5rem}
+
+/* EXPERIENCE */
+.experience{background:linear-gradient(135deg,var(--deep),var(--burgundy));color:var(--cream);text-align:center}
+.experience .section-header h2{color:var(--cream)}
+.experience .section-header p{color:rgba(250,243,232,.65)}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;max-width:900px;margin:0 auto}
+.exp-item .number{font-family:'Playfair Display',serif;font-size:3rem;color:var(--gold);margin-bottom:.3rem}
+.exp-item p{opacity:.7;font-size:.95rem;text-transform:uppercase;letter-spacing:.1em}
+
+/* VISIT */
+.visit{background:var(--white)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.visit-info h3{font-size:1.6rem;color:var(--burgundy);margin-bottom:1.5rem}
+.info-item{display:flex;gap:1rem;margin-bottom:2rem;align-items:flex-start}
+.info-item .icon{font-size:1.5rem;flex-shrink:0;margin-top:.2rem}
+.info-item .details h4{font-size:1rem;color:var(--burgundy);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.08em}
+.info-item .details p{color:var(--text-light);font-size:.95rem}
+.info-item .details a{color:var(--burgundy);text-decoration:none;border-bottom:1px solid var(--gold)}
+.visit-map{aspect-ratio:1/1;background:var(--cream);border:1px solid rgba(91,26,46,.1);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:2px}
+.visit-map iframe{width:100%;height:100%;border:0}
+
+/* FOOTER */
+footer{background:var(--deep);color:var(--cream);text-align:center;padding:3rem 2rem}
+footer .footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:.5rem}
+footer .footer-logo span{color:var(--gold)}
+footer p{opacity:.5;font-size:.85rem;margin-top:.5rem}
+footer .footer-links{margin:1rem 0;display:flex;justify-content:center;gap:2rem}
+footer .footer-links a{color:var(--cream);opacity:.6;text-decoration:none;font-size:.85rem;transition:opacity .3s}
+footer .footer-links a:hover{opacity:1}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(30px);transition:all .8s cubic-bezier(.16,1,.3,1)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--deep);flex-direction:column;justify-content:center;align-items:center;gap:2.5rem;transition:right .4s}
+  .nav-links.open{right:0}
+  .menu-toggle{display:flex}
+  .about-grid,.visit-grid{grid-template-columns:1fr}
+  .about-image{max-height:300px}
+  .menu-grid{grid-template-columns:1fr}
+  .exp-grid{grid-template-columns:1fr;gap:2rem}
+  section{padding:4rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sip <span>Bay Harbor</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="menu-toggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wine-glass">🍷</div>
+  <div class="wine-glass">🍷</div>
+  <div class="hero-content">
+    <p class="hero-tagline">Wine Bar & Shop · Bay Harbor, Michigan</p>
+    <div class="hero-divider"></div>
+    <h1>Where Every Glass Tells a <em>Story</em></h1>
+    <p class="hero-sub">Rare and exceptional wines from the Old and New World, paired with artisanal cheeses and small plates in an intimate Northern Michigan setting.</p>
+    <a href="#visit" class="hero-btn">Plan Your Visit</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image fade-in">
+        <div class="about-image-inner">
+          <div class="icon">🍇</div>
+          <p>Curated with passion,<br>poured with care</p>
+        </div>
+      </div>
+      <div class="about-text fade-in">
+        <h3>A Hidden Gem in Bay Harbor</h3>
+        <p>Nestled in the heart of the Petoskey area, Sip Bay Harbor is a boutique wine bar and shop where wine lovers gather to discover something extraordinary. Our carefully curated collection spans the world's most celebrated wine regions — from the rolling hills of Burgundy to the sun-drenched valleys of Napa.</p>
+        <div class="highlight">"We believe every bottle has a story, and every visit should feel like coming home."</div>
+        <p>Whether you're a seasoned connoisseur or just beginning your wine journey, our knowledgeable staff will guide you to the perfect pour. Step inside, slow down, and savor the moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <h2>What We Offer</h2>
+      <span class="accent-line"></span>
+      <p>An ever-evolving selection to delight every palate</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <div class="card-icon">🍷</div>
+        <h3>Wine Selection</h3>
+        <ul>
+          <li>Rare Old World Reds</li>
+          <li>New World Discoveries</li>
+          <li>Elegant White & Rosé</li>
+          <li>Sparkling & Champagne</li>
+          <li>By the Glass or Bottle</li>
+        </ul>
+      </div>
+      <div class="menu-card fade-in">
+        <div class="card-icon">🧀</div>
+        <h3>Artisanal Cheeses</h3>
+        <ul>
+          <li>Imported French Brie</li>
+          <li>Aged Manchego</li>
+          <li>Local Michigan Creamery</li>
+          <li>Seasonal Cheese Boards</li>
+          <li>Perfectly Paired Selections</li>
+        </ul>
+      </div>
+      <div class="menu-card fade-in">
+        <div class="card-icon">✨</div>
+        <h3>Small Plates</h3>
+        <ul>
+          <li>Charcuterie Boards</li>
+          <li>Marinated Olives & Nuts</li>
+          <li>Bruschetta & Crostini</li>
+          <li>Seasonal Specialties</li>
+          <li>Sweet Bites & Desserts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="container">
+    <div class="section-header">
+      <h2>The Sip Experience</h2>
+      <span class="accent-line"></span>
+      <p>More than a wine bar — a destination</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-item fade-in">
+        <div class="number">200+</div>
+        <p>Curated Wines</p>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="number">2</div>
+        <p>Worlds of Wine</p>
+      </div>
+      <div class="exp-item fade-in">
+        <div class="number">1</div>
+        <p>Unforgettable Experience</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <div class="container">
+    <div class="section-header">
+      <h2>Visit Us</h2>
+      <span class="accent-line"></span>
+      <p>We'd love to welcome you</p>
+    </div>
+    <div class="visit-grid" id="contact">
+      <div class="visit-info">
+        <div class="info-item">
+          <div class="icon">📍</div>
+          <div class="details">
+            <h4>Location</h4>
+            <p>4234 Main St<br>Bay Harbor, MI 49770<br><small>(Petoskey Area)</small></p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="icon">🕓</div>
+          <div class="details">
+            <h4>Hours</h4>
+            <p>Wednesday – Saturday<br>4:00 PM – 9:00 PM</p>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="icon">📞</div>
+          <div class="details">
+            <h4>Contact</h4>
+            <p><a href="tel:+12314898364">(231) 489-8364</a></p>
+          </div>
+        </div>
+      </div>
+      <div class="visit-map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2808.5!2d-84.9825!3d45.3775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDXCsDIyJzM5LjAiTiA4NMKwNTgnNTcuMCJX!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sip <span>Bay Harbor</span></div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#visit">Visit</a>
+    <a href="tel:+12314898364">Call Us</a>
+  </div>
+  <p>&copy; 2026 Sip Bay Harbor. All rights reserved.</p>
+</footer>
+
+<script>
+// Scroll nav
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const toggle = document.querySelector('.menu-toggle');
+const links = document.querySelector('.nav-links');
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// Fade in on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
